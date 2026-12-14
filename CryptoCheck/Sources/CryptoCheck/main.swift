@@ -40,8 +40,9 @@ if wrapHex != "3c593fd1b9eaf49f3a0e7c61ad90ee9b7b183aeecc60ca1e62e0ac89589d161b"
 else { print("PASS HKDF wrapKey") }
 
 let ak = data("bd1e11cfa51980de04b905b8fbc37b66567076b57766aaf2a7d7de4da80f84ba")
+// authHash 与 JS 侧一致返回 base64：b64e(SHA256(authKey))
 let ah = VaultCrypto.authHash(authKey: SymmetricKey(data: ak))
-if ah != "8c6b3c6e55120feef81e1140d775add71fd58ac19d8a713a20994a206c64c2cb" { print("FAIL authHash \(ah)"); allOK = false }
+if ah != "jGs8blUSD+74HhFA13Wt1x/VisGdinE6IJlKIGxkwss=" { print("FAIL authHash \(ah)"); allOK = false }
 else { print("PASS authHash") }
 
 do {
