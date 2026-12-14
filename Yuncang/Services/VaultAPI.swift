@@ -54,7 +54,7 @@ final class VaultAPI {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if auth, let t = token { req.setValue("Bearer " + t, forHTTPHeaderField: "Authorization") }
         if let body = body { req.httpBody = try JSONSerialization.data(withJSONObject: body) }
-        let (data, resp) = try await URLSession.shared.dataTask(for: req)
+        let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse else { throw APIError.decode }
         guard (200..<300).contains(http.statusCode) else {
             let msg = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String ?? "请求失败"
