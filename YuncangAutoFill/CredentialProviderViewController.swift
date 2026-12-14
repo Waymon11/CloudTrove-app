@@ -30,11 +30,13 @@ final class CredentialProviderViewController: ASCredentialProviderViewController
     }
 
     // 用户点输入框、展开"密码"列表时调用
-    override func prepareCredentialList(for serviceIdentifiers: [ASCredentialServiceIdentifier], requestCompletion: @escaping ([ASPasswordCredentialIdentity]) -> Void) {
+    // 正确签名（iOS 12+）：prepareCredentialList(for:) 无 completion 参数；
+    // 候选身份已由主 App 通过 ASCredentialIdentityStore 注册，这里只准备自定义列表数据源。
+    override func prepareCredentialList(for serviceIdentifiers: [ASCredentialServiceIdentifier]) {
         let requestedHosts = Set(serviceIdentifiers.map { $0.identifier.lowercased() })
         let all = SharedStore.loadCredentials()
         candidates = requestedHosts.isEmpty ? all : all.filter { requestedHosts.contains($0.host) }
-        requestCompletion(candidates.map { identity(of: $0) })
+        tableView.reloadData()
     }
 
     // 建议栏直接点选（免交互）
@@ -47,11 +49,11 @@ final class CredentialProviderViewController: ASCredentialProviderViewController
     }
 
     // 需要展示自定义选择界面（多账号 / 用户主动要求）
-    override func prepareInterfaceToProvideCredential(for credentialIdentity: ASPasswordCredentialIdentity, completion: @escaping () -> Void) {
+    // 正确签名（iOS 12+，iOS 17 deprecated）：无 completion 参数。
+    override func prepareInterfaceToProvideCredential(for credentialIdentity: ASPasswordCredentialIdentity) {
         pendingIdentity = credentialIdentity
         candidates = SharedStore.loadCredentials()
         tableView.reloadData()
-        completion()
     }
 
     // 用户从扩展图标主动打开时
