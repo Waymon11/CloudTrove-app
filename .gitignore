@@ -4,3 +4,8 @@ Yuncang.xcodeproj/
 .DS_Store
 CryptoCheck/.build/
 CryptoCheck/Package.resolved
+*.ipa
+交付/
+joblog*.txt
+buildlog*.txt
+*.json
