@@ -82,7 +82,7 @@ struct VaultCrypto {
     static func aesDecrypt(key: SymmetricKey, blob: Data, aad: String) throws -> Data {
         guard blob.count >= 28 else { throw VaultCryptoError.badCiphertext }
         let nonceData = blob.subdata(in: 0..<12)
-        let rest = blob.subdata(in: 12...)
+        let rest = blob.subdata(in: 12..<blob.count)
         let ct = rest.subdata(in: 0..<(rest.count - 16))
         let tag = rest.suffix(16)
         let box = try AES.GCM.SealedBox(
