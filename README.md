@@ -17,6 +17,8 @@
 
 在 Actions 运行的 artifact `Yuncang-unsigned` 里下载 `Yuncang.ipa`。
 
+> 构建状态：已验证通过（2026-12-15）。加密一致性校验 `ALL_CRYPTO_VECTORS_PASS`，主 App（202 KB）+ 凭据扩展（109 KB）均已打入 IPA。已下载的成品存于本目录 `交付/云藏-未签名-20261215.ipa`。
+
 ## 安装到 iPhone（SideStore 免费账号自签）
 
 和墨阅完全一样的流程：
