@@ -1,0 +1,6 @@
+build/
+Yuncang.xcodeproj/
+*.xcuserdatad
+.DS_Store
+CryptoCheck/.build/
+CryptoCheck/Package.resolved

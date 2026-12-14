@@ -1,0 +1,68 @@
+name: Yuncang
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  groupSortPosition: none
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    DEVELOPMENT_TEAM: ""
+packages:
+  Argon2:
+    url: https://github.com/dugleelabs/swift-argon2
+    from: "1.0.0"
+targets:
+  Yuncang:
+    type: application
+    platform: iOS
+    sources:
+      - path: Yuncang
+        excludes:
+          - Info.plist
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.waymon.yuncang
+        INFOPLIST_FILE: Yuncang/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENTITLEMENTS_PATH: Yuncang/Yuncang.entitlements
+      configurations:
+        Debug:
+          settings:
+            SWIFT_OPTIMIZATION_LEVEL: "-O"
+        Release:
+          settings:
+            SWIFT_OPTIMIZATION_LEVEL: "-O"
+    dependencies:
+      - package: Argon2
+      - target: YuncangAutoFill
+        embed: true
+  YuncangAutoFill:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: YuncangAutoFill
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.waymon.yuncang.autofill
+        INFOPLIST_FILE: YuncangAutoFill/Info.plist
+        SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+        GENERATE_INFOPLIST_FILE: NO
+        ENTITLEMENTS_PATH: YuncangAutoFill/YuncangAutoFill.entitlements
+      configurations:
+        Debug:
+          settings:
+            SWIFT_OPTIMIZATION_LEVEL: "-O"
+        Release:
+          settings:
+            SWIFT_OPTIMIZATION_LEVEL: "-O"
+    dependencies:
+      - package: Argon2
